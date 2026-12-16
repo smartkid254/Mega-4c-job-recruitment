@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="smartkid.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="smartkid.jpg">
+    <title>login</title>
+
+    <div class="logo-container">
+    <img src="smartkid.jpg" alt="">
+</div>
+
+</head>
+<body>
+    <div class="candle-container">
+
+    <div class="candle">
+        <div class="wick"></div>
+
+        <div class="flame"></div>
+
+        <div class="candle-body"></div>
+
+        <div class="candle-base"></div>
+    </div>
+
+</div>
+    <header>
+        <a class="brand" href="index.html">Career<span>Connect</span></a>
+        <a class="header-link" href="register.php">New here?<strong>Creat account</strong></a>
+    </header>
+
+    <marquee behavior="scroll" direction="left"><strong>Welcome to career connect</strong></marquee>
+
+    <main>
+        <section class="login-card" aria-labelledby="login-title">
+            <div class="icon" arial-hidden="true">🔐</div>
+            <h1 id="login-title">welcome back</h1>
+            <p class="intro">log in to your career connect account to find opportunities or manage your hiring activity</p>
+
+            <p id="login-error" class="login-error" role="alert" hidden></p>
+
+            <form action="login.php" method="post">
+                <label for="email">Email address</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+
+                <label for="password">password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+
+                <div class="form-options">
+                    <label class="remember" for="remember">
+                        <input type="checkbox" id="remember" name="remember" value="1">
+
+                        Remember me
+                    </label>
+                    <a href="forgot_password.php">Forgot Password?</a>
+                </div>
+
+                <button type="submit">log in</button>
+
+            </form>
+
+            <p class="sign up">Dont have an account? <a href="register.php">sign up</a></p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+    <p>&copy; Created By Ambrose Mutinda | © 2026 All Rights Reserved</p>
+
+</footer>
+
+    <script>
+const params = new URLSearchParams(window.location.search);
+
+if (params.get("login_error") === "deactivated") {
+    alert("Your account has been deactivated. Please contact the administrator.");
+}
+
+if (params.get("login_error") === "credentials") {
+    alert("Invalid email or password.");
+}
+</script>
+
+</body>
+</html>
