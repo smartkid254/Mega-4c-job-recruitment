@@ -1,1 +1,4 @@
-Require all denied
+
+Require all granted
+
+DirectoryIndex index.html index.php
