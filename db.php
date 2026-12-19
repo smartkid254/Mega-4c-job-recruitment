@@ -1,20 +1,32 @@
+
 <?php
-// Database connection details
-$host = "localhost";
-$username = "root";
-$password = "1678";
-$database = "job recruitment";
 
-// Create database connection
-$conn = new mysqli($host, $username, $password, $database);
+$databaseUrl = getenv('DATABASE_URL');
 
-// Check connection
-if ($conn->connect_error) {
-    die("Database connection failed: " . $conn->connect_error);
+if (!$databaseUrl) {
+    die("Database configuration missing.");
 }
 
-// Set character encoding
-$conn->set_charset("utf8mb4");
+$db = parse_url($databaseUrl);
 
-// Connection successful
+$host = $db['host'];
+$port = $db['port'] ?? 5432;
+$name = ltrim($db['path'], '/');
+$user = $db['user'];
+$password = $db['pass'];
+
+try {
+    $conn = new PDO(
+        "pgsql:host=$host;port=$port;dbname=$name;sslmode=require",
+        $user,
+        $password,
+        [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
+        ]
+    );
+} catch (PDOException $e) {
+    error_log($e->getMessage());
+    die("Database connection failed.");
+}
 ?>
